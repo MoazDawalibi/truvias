@@ -1135,7 +1135,6 @@
 
 .mobile-menu {
   position: fixed;
-  // top: 70px;
   inset-inline: 0;
   background: var(--surface);
   display: flex;
@@ -1178,7 +1177,6 @@
     gap: 20px;
     text-align: center;
   }
-
   .footer-brand {
     align-items: center;
     text-align: center;
@@ -1211,6 +1209,9 @@
   }
 }
 
+  .mobile-menu{
+      top: 70px;
+  }
 .menu-close {
   align-self: flex-end;
   font-size: 1.6rem;
@@ -1289,6 +1290,10 @@
   .lang-button {
     min-width: unset !important;
     font-size: 0.75rem;
+  }
+  .contact-copy{
+    display: flex;flex-direction: column;align-items: start;text-align: center;
+    gap: 20px;
   }
 }
 
