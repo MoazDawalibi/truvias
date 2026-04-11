@@ -448,6 +448,7 @@ const INSTAGRAM_LINK = 'https://instagram.com/truvias_tore'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === 'undefined') {
       return 'light'
@@ -513,8 +514,8 @@ function App() {
 
   return (
     <div className="page-shell">
-      <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
-        <div className="container nav-row">
+    <header className={`site-header ${isScrolled ? 'is-scrolled mobile-scrolled' : ''}`}>
+          <div className="container nav-row">
           <a className="brand-mark" href="#top" aria-label="Truvias home">
             <img className="brand-logo" src={truviasLogo} alt="Truvias logo" />
             <div>
