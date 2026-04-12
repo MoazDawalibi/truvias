@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import truviasLogo from './assets/truvias-logo.png'
 import './App.scss'
+import { FaWhatsapp } from "react-icons/fa";
 
 type Theme = 'light' | 'dark'
 type Language = 'ar' | 'en'
@@ -445,6 +446,8 @@ const servicesIcons = [
 const CONTACT_PHONE = '+963939511908'
 const WHATSAPP_LINK = 'https://wa.me/963939511908'
 const INSTAGRAM_LINK = 'https://instagram.com/truvias_tore'
+const SHEIN_LINK = 'https://ar.shein.com/'
+const AMAZON_LINK = 'https://www.amazon.sa/-/en/'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -568,7 +571,6 @@ function App() {
 
           {/* 🔥 Mobile Menu */}
           <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
-            {/* Close Button */}
             <button
               className="menu-close"
               onClick={() => setMenuOpen(false)}
@@ -581,6 +583,27 @@ function App() {
             <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How</a>
             <a href="#pricing" onClick={() => setMenuOpen(false)}>Pricing</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+
+            {/* 🔥 NEW ACTIONS */}
+            <div className="mobile-actions">
+              <button
+                className="mobile-action-btn"
+                onClick={() =>
+                  setTheme((t) => (t === 'light' ? 'dark' : 'light'))
+                }
+              >
+                {theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode'}
+              </button>
+
+              <button
+                className="mobile-action-btn"
+                onClick={() =>
+                  setLanguage((l) => (l === 'ar' ? 'en' : 'ar'))
+                }
+              >
+                {language === 'ar' ? 'English' : 'العربية'}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -610,9 +633,29 @@ function App() {
               </div>
 
               <div className="hero-trust">
-                {text.hero.trust.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
+                {text.hero.trust.map((item) => {
+                  let link = '#'
+
+                  if (item.toLowerCase().includes('amazon')) {
+                    link = AMAZON_LINK
+                  } else if (item.toLowerCase().includes('shein')) {
+                    link = SHEIN_LINK
+                  } else {
+                    link = INSTAGRAM_LINK
+                  }
+
+                  return (
+                    <a
+                      key={item}
+                      href={link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="trust-pill"
+                    >
+                      {item}
+                    </a>
+                  )
+                })}
               </div>
 
               <div className="hero-mini-stats">
@@ -627,8 +670,8 @@ function App() {
 
             <div className="hero-panel reveal-delay" data-reveal>
               <div className="panel-status">
-                <span>{text.hero.statusLabel}</span>
-                <strong>{text.hero.statusValue}</strong>
+                  <span>{text.hero.statusLabel}</span>
+                  <strong>{text.hero.statusValue}</strong>
               </div>
 
               <div className="order-card">
@@ -641,9 +684,29 @@ function App() {
                 </div>
 
                 <div className="platform-pills">
-                  {text.hero.trust.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
+                  {text.hero.trust.map((item) => {
+                    let link = '#'
+
+                    if (item.toLowerCase().includes('amazon')) {
+                      link = AMAZON_LINK
+                    } else if (item.toLowerCase().includes('shein')) {
+                      link = SHEIN_LINK
+                    } else {
+                      link = INSTAGRAM_LINK
+                    }
+
+                    return (
+                      <a
+                        key={item}
+                        href={link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="trust-pill"
+                      >
+                        {item}
+                      </a>
+                    )
+                  })}
                 </div>
 
                 <div className="route-flow">
@@ -830,12 +893,16 @@ function App() {
 
             <div className="contact-info">
               <div>
-                <span>{text.contact.directLabel}</span>
-                <strong>{CONTACT_PHONE}</strong>
+                <a className='href_line' href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
+                  <span>{text.contact.directLabel}</span>
+                  <strong>{CONTACT_PHONE}</strong>
+                </a>
               </div>
               <div>
-                <span>Instagram</span>
-                <strong>@truvias_tore</strong>
+                <a className='href_line' href={INSTAGRAM_LINK} target="_blank" rel="noreferrer">
+                  <span>Instagram</span>
+                  <strong>@truvias_tore</strong>
+                </a>  
               </div>
               <div>
                 <span>{text.contact.responseLabel}</span>
@@ -893,7 +960,7 @@ function App() {
         rel="noreferrer"
         aria-label="WhatsApp"
       >
-        <WhatsAppIcon />
+        <FaWhatsapp/>
       </a>
     </div>
   )

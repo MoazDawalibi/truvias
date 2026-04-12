@@ -36,6 +36,7 @@
   gap: 20px;
 }
 
+
 .brand-mark {
   display: inline-flex;
   align-items: center;
@@ -59,15 +60,43 @@
     color: var(--muted);
   }
 }
-
-.brand-logo {
-  width: 80px;
-  height: 80px;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.14));
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
 }
 
+// .brand-logo {
+//   // width: 80px;
+//   height: 80px;
+//   object-fit: contain;
+//   flex-shrink: 0;
+//   filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.14));
+//     width: auto;
+//   height: 70px; // desktop
+//   max-height: 70px;
+// }
+.brand-logo {
+  width: auto !important;
+  height: 80px !important;   // 👈 كبرناه
+  max-height: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-logo {
+  transform: scale(1.7);
+}
+@media (max-width: 700px) {
+  .brand-logo {
+  transform: scale(2);
+    height: 65px !important;
+  }
+}
+.brand-mark {
+  flex-shrink: 0;
+  min-width: fit-content;
+}
 .nav-links {
   display: inline-flex;
   align-items: center;
@@ -286,14 +315,32 @@
 
 .hero-trust {
   margin-top: 26px;
-
-  span {
+  a {
+    text-decoration: none;
+    cursor: pointer;
     padding: 9px 14px;
     border-radius: 999px;
     background: var(--surface-elevated);
     box-shadow: inset 0 0 0 1px var(--border);
     color: var(--heading);
     font-weight: 600;
+
+    transition: 
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background 180ms ease;
+
+      &:hover {
+      transform: translateY(-2px) scale(1.05);
+      background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+      );
+      color: #fff;
+
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
   }
 }
 
@@ -412,14 +459,32 @@
 .platform-pills {
   margin-top: 22px;
 
-  span {
-    padding: 9px 13px;
+  a {
+    text-decoration: none;
+    cursor: pointer;
+    padding: 9px 14px;
     border-radius: 999px;
     background: var(--surface-elevated);
     box-shadow: inset 0 0 0 1px var(--border);
     color: var(--heading);
-    font-size: 0.88rem;
     font-weight: 600;
+
+    transition: 
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background 180ms ease;
+
+      &:hover {
+      transform: translateY(-2px) scale(1.05);
+      background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+      );
+      color: #fff;
+
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
   }
 }
 
@@ -800,6 +865,7 @@
 
 .contact-info {
   div {
+    cursor: pointer;
     min-width: 180px;
     padding: 16px 18px;
     border-radius: 22px;
@@ -838,10 +904,6 @@
   max-width: 360px;
 }
 
-.footer-brand .brand-logo {
-  width: 88px;
-  height: 88px;
-}
 
 .footer-links {
   margin-top: 14px;
@@ -875,7 +937,7 @@
   svg {
     width: 28px;
     height: 28px;
-    fill: none;
+    // fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
     stroke-linecap: round;
@@ -926,10 +988,6 @@
     max-width: 180px;
   }
 
-  .brand-logo {
-    width: 64px;
-    height: 64px;
-  }
 
   .nav-actions {
     width: 100%;
@@ -1022,41 +1080,13 @@
 }
 
 
-
-
-@media (max-width: 900px) {
-  .nav-row {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .nav-links {
-    display: none; // نخفي اللينكات (ما بدنا menu حالياً)
-  }
-
-  .brand-logo {
-    width: 60px;
-    height: 60px;
-  }
-
-  .nav-actions {
-    width: 100%;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .nav-cta {
-    padding: 10px 14px;
-    font-size: 0.9rem;
-  }
-
-  .lang-button {
-    min-width: 70px;
-  }
+.brand-logo {
+  // height: 70px;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
 }
 
-@media (max-width: 600px) {
+
+@media (max-width: 700px) {
   .site-header {
     padding: 10px 0;
   }
@@ -1065,17 +1095,11 @@
     display: none; // نخفي الوصف ونترك الاسم بس
   }
   .brand-mark{
-    width: 100%;
+    // width: 100%;
     justify-content: space-around;
     align-items: center;
     display: flex;
     flex-direction: row-reverse;
-  }
-
-  .brand-logo {
-    object-fit: cover;
-    // width: 50%;
-    // height: 50px;
   }
 
   .nav-actions {
@@ -1157,7 +1181,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .nav-links {
     display: none;
   }
@@ -1230,7 +1254,7 @@
 
 
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   /* نرجّع layout سطر واحد */
   .nav-row {
     flex-wrap: nowrap !important;
@@ -1247,10 +1271,6 @@
     gap: 8px;
   }
 
-  .brand-logo {
-    width: 48px !important;
-    height: 48px !important;
-  }
 
   .brand-mark span {
     display: none !important;
@@ -1297,7 +1317,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   /* 🧠 أهم إصلاح */
   .brand-mark {
     width: auto !important;   // ❌ كان 100%
@@ -1310,6 +1330,8 @@
     flex-direction: row-reverse ;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    padding-inline: 10px ;
   }
 
   .nav-actions {
@@ -1336,4 +1358,55 @@
 
 .hero-grid div h1{
   line-height: 1.4;
+}
+
+
+
+h1{
+  font-weight: 600 !important;
+}
+
+
+
+
+.href_line{
+  text-decoration: none;
+}
+
+
+
+@media (max-width: 700px) {
+  .nav-actions .icon-button,
+  .nav-actions .lang-button {
+    display: none !important;
+  }
+}
+
+.mobile-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-action-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+
+  background: var(--surface-elevated);
+  color: var(--heading);
+
+  box-shadow: inset 0 0 0 1px var(--border);
+
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+  }
 }
