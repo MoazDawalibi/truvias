@@ -52,14 +52,18 @@ svg{flex:none}
 .lang{font:600 14px "Inter",sans-serif}
 [lang=en] .lang{font-family:"IBM Plex Sans Arabic";font-size:15px}
 .ig-top{display:none}
-.burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,opacity .3s}
-.burger span+span{margin-top:4px}
-.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}.open .burger span:nth-child(2){opacity:0}.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.sheet{position:fixed;inset:0;z-index:45;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:110px 24px 32px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.bars{position:relative;display:block;width:20px;height:14px}
+.bars i{position:absolute;inset-inline:0;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s,top .35s cubic-bezier(.2,.8,.2,1)}
+.bars i:nth-child(1){top:0}.bars i:nth-child(2){top:6px}.bars i:nth-child(3){top:12px}
+.open .bars i:nth-child(1){top:6px;transform:rotate(45deg)}.open .bars i:nth-child(2){opacity:0}.open .bars i:nth-child(3){top:6px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(100px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .open .sheet{opacity:1;visibility:visible}
-.sheet a.l{font:600 30px/1.5 "Alexandria",sans-serif;padding:8px 0;border-bottom:1px solid var(--line2);opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sheet a.l{display:flex;align-items:center;justify-content:space-between;font:600 20px/1.4 "Alexandria",sans-serif;padding:18px 2px;border-bottom:1px solid var(--line2);opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .open .sheet a.l{opacity:1;transform:none;transition-delay:calc(.06s + var(--i)*.05s)}
-.sheet .btn{margin-top:auto}
+.sheet a.l svg{width:18px;height:18px;color:var(--ink3)}
+.sheet a.l:active{color:var(--blue)}
+.sheet .btn{margin-top:auto;min-height:56px;font-size:17px;border-radius:16px}
+.sheet-socials{justify-content:center;margin-top:18px}
 @media(min-width:960px){.nav,.ig-top{display:flex}.burger{display:none}.sheet{display:none}}
 
 /* hero */
@@ -234,10 +238,10 @@ a.ci:hover{background:rgba(255,255,255,.14)}
 .ft{padding:64px 0 calc(110px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line2)}
 .ft-g{display:grid;gap:36px}
 .ft p{color:var(--ink2);margin-top:14px;max-width:26em}
-.ft h2{font-size:15px;font-weight:600;color:var(--ink3);margin-bottom:10px;font-family:inherit;letter-spacing:0}
-.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.ft li a{display:inline-flex;min-height:40px;align-items:center;color:var(--ink2);transition:color .2s}
-.ft li a:hover{color:var(--blue)}
+.socials{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.socials a{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);transition:color .2s,border-color .2s,background .2s,transform .2s}
+.socials svg{width:19px;height:19px}
+.socials a:hover{color:var(--blue);border-color:var(--blue);background:var(--surf);transform:translateY(-2px)}
 .copy{margin-top:40px;padding-top:24px;border-top:1px solid var(--line2);font-size:14px;color:var(--ink3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .basma-signature{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink3);font-size:13px;transition:color .2s,border-color .2s,background .2s,transform .2s}
 .basma-signature img{width:18px;height:18px;object-fit:contain}
@@ -245,7 +249,7 @@ a.ci:hover{background:rgba(255,255,255,.14)}
 :root[data-theme=dark] .basma-signature .bb{display:none}:root[data-theme=dark] .basma-signature .bw{display:block}
 .basma-signature strong{color:var(--ink);font:700 11px "Inter",sans-serif;letter-spacing:.12em}
 .basma-signature:hover{color:var(--ink);border-color:var(--blue);background:var(--surf);transform:translateY(-2px)}
-@media(min-width:760px){.ft-g{grid-template-columns:2fr 1fr 1fr}.ft{padding-bottom:64px}}
+@media(min-width:760px){.ft-g{grid-template-columns:1fr auto;align-items:end}.ft{padding-bottom:64px}}
 
 /* whatsapp fab / mobile dock */
 .dock{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}

@@ -1,8 +1,9 @@
 import type { Dictionary, Locale } from '../i18n'
 import { otherLocale, pathOf } from '../i18n'
 import { INSTAGRAM_URL, SECTION_IDS, whatsappUrl } from '../lib/links'
-import { InstagramIcon, MoonIcon, SunIcon, WhatsAppIcon } from './Icons'
+import { ChevronIcon, InstagramIcon, MoonIcon, SunIcon, WhatsAppIcon } from './Icons'
 import { Logo } from './Logo'
+import { Socials } from './Socials'
 
 interface Props {
   t: Dictionary
@@ -46,10 +47,10 @@ export function Header({ t, locale, menuOpen, onMenu, onTheme }: Props) {
               aria-controls="sheet"
               onClick={() => onMenu(!menuOpen)}
             >
-              <span>
-                <span />
-                <span />
-                <span />
+              <span className="bars" aria-hidden="true">
+                <i />
+                <i />
+                <i />
               </span>
             </button>
           </div>
@@ -64,13 +65,15 @@ export function Header({ t, locale, menuOpen, onMenu, onTheme }: Props) {
             href={`#${SECTION_IDS[i]}`}
             onClick={() => onMenu(false)}
           >
-            {label}
+            <span>{label}</span>
+            <ChevronIcon flip={locale === 'en'} />
           </a>
         ))}
         <a className="btn btn-wa" href={whatsappUrl} target="_blank" rel="noopener">
           <WhatsAppIcon />
           <span>{t.dock}</span>
         </a>
+        <Socials t={t} className="sheet-socials" />
       </div>
     </>
   )

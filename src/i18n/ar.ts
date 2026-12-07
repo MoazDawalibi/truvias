@@ -95,8 +95,6 @@ export const ar: Dictionary = {
   },
   footer: {
     description: 'Truvias تربطك بالمتاجر العالمية بخدمة واضحة، موثوقة، وسهلة التواصل.',
-    quickLinks: 'روابط سريعة',
-    contact: 'تواصل',
     rights: 'جميع الحقوق محفوظة لـ Truvias',
     credit: 'صُمم وطُوّر بواسطة',
   },

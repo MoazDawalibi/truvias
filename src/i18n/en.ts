@@ -95,8 +95,6 @@ export const en: Dictionary = {
   },
   footer: {
     description: 'Truvias connects you to global stores through a clear, trusted, and easy-to-reach service.',
-    quickLinks: 'Quick links',
-    contact: 'Contact',
     rights: 'All rights reserved to Truvias',
     credit: 'Designed & developed by',
   },
