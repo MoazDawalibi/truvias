@@ -98,6 +98,7 @@ export const en: Dictionary = {
     quickLinks: 'Quick links',
     contact: 'Contact',
     rights: 'All rights reserved to Truvias',
+    credit: 'Designed & developed by',
   },
   dock: 'Order on WhatsApp',
   notFound: { title: 'Page not found', text: 'The link you opened does not exist.', home: 'Back to the home page' },

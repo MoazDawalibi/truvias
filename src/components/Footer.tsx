@@ -1,8 +1,11 @@
 import type { Dictionary } from '../i18n'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, PHONE, PHONE_DISPLAY, SECTION_IDS, whatsappUrl } from '../lib/links'
+import basmaBlack from '../assets/basma-black.png'
+import basmaWhite from '../assets/basma-white.png'
+import type { Locale } from '../i18n'
 import { Logo } from './Logo'
 
-export function Footer({ t, year }: { t: Dictionary; year: number }) {
+export function Footer({ t, locale, year }: { t: Dictionary; locale: Locale; year: number }) {
   return (
     <footer className="ft">
       <div className="wrap">
@@ -44,9 +47,23 @@ export function Footer({ t, year }: { t: Dictionary; year: number }) {
             </ul>
           </div>
         </div>
-        <p className="copy">
-          © <span className="n">{year}</span> {t.footer.rights}
-        </p>
+        <div className="copy">
+          <p>
+            © <span className="n">{year}</span> {t.footer.rights}
+          </p>
+          <a
+            className="basma-signature"
+            href="https://basmacompany.tech/"
+            target="_blank"
+            rel="noopener"
+            aria-label={locale === 'ar' ? 'صُمم وطُوّر بواسطة شركة بصمة' : 'Designed and developed by Basma Company'}
+          >
+            <span>{t.footer.credit}</span>
+            <img className="bb" src={basmaBlack} alt="" width={18} height={18} />
+            <img className="bw" src={basmaWhite} alt="" width={18} height={18} />
+            <strong>BASMA</strong>
+          </a>
+        </div>
       </div>
     </footer>
   )

@@ -238,7 +238,13 @@ a.ci:hover{background:rgba(255,255,255,.14)}
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .ft li a{display:inline-flex;min-height:40px;align-items:center;color:var(--ink2);transition:color .2s}
 .ft li a:hover{color:var(--blue)}
-.copy{margin-top:40px;padding-top:24px;border-top:1px solid var(--line2);font-size:14px;color:var(--ink3)}
+.copy{margin-top:40px;padding-top:24px;border-top:1px solid var(--line2);font-size:14px;color:var(--ink3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.basma-signature{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink3);font-size:13px;transition:color .2s,border-color .2s,background .2s,transform .2s}
+.basma-signature img{width:18px;height:18px;object-fit:contain}
+.basma-signature .bw{display:none}
+:root[data-theme=dark] .basma-signature .bb{display:none}:root[data-theme=dark] .basma-signature .bw{display:block}
+.basma-signature strong{color:var(--ink);font:700 11px "Inter",sans-serif;letter-spacing:.12em}
+.basma-signature:hover{color:var(--ink);border-color:var(--blue);background:var(--surf);transform:translateY(-2px)}
 @media(min-width:760px){.ft-g{grid-template-columns:2fr 1fr 1fr}.ft{padding-bottom:64px}}
 
 /* whatsapp fab / mobile dock */

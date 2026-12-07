@@ -42,7 +42,7 @@ export function App({ locale, year }: { locale: Locale; year: number }) {
         <Reviews t={t.reviews} locale={locale} />
         <Contact t={t.contact} />
       </main>
-      <Footer t={t} year={year} />
+      <Footer t={t} locale={locale} year={year} />
       <WhatsAppDock label={t.dock} />
     </>
   )

@@ -98,6 +98,7 @@ export const ar: Dictionary = {
     quickLinks: 'روابط سريعة',
     contact: 'تواصل',
     rights: 'جميع الحقوق محفوظة لـ Truvias',
+    credit: 'صُمم وطُوّر بواسطة',
   },
   dock: 'اطلب عبر واتساب',
   notFound: { title: 'الصفحة غير موجودة', text: 'الرابط اللي فتحته مو موجود.', home: 'الرجوع للصفحة الرئيسية' },

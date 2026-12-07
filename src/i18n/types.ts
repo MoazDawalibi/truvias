@@ -57,7 +57,7 @@ export interface Dictionary {
     response: string
     responseValue: string
   }
-  footer: { description: string; quickLinks: string; contact: string; rights: string }
+  footer: { description: string; quickLinks: string; contact: string; rights: string; credit: string }
   dock: string
   notFound: { title: string; text: string; home: string }
 }
