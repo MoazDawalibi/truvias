@@ -75,9 +75,9 @@ svg{flex:none}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
 .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--green);animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
-.h1{font-size:clamp(40px,10.5vw,74px);line-height:1.22;margin:22px 0 18px;text-wrap:balance}
+.h1{font-size:clamp(40px,10.5vw,70px);line-height:1.5;margin:22px 0 18px;text-wrap:balance}
 [lang=en] .h1{line-height:1.06;letter-spacing:-.03em}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em 0 .16em;margin:-.12em 0 -.16em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .04em .45em;margin:-.2em -.04em -.45em}
 .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.15s + var(--i)*.07s)}
 .ready .w>span{transform:none}
 .sub{font-size:clamp(16.5px,2vw,19px);color:var(--ink2);max-width:34em}
