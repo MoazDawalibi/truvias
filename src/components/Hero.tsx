@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { Dictionary } from '../i18n'
 import { AMAZON_URL, INSTAGRAM_URL, SHEIN_URL, whatsappUrl } from '../lib/links'
 import { CheckIcon, ExternalIcon, InstagramIcon, PinIcon, WhatsAppIcon } from './Icons'
@@ -19,11 +20,12 @@ export function Hero({ t }: { t: Dictionary['hero'] }) {
           </span>
           <h1 className="h1">
             {t.title.split(' ').map((word, i) => (
-              <span key={i}>
+              <Fragment key={i}>
+                {i > 0 && ' '}
                 <span className="w">
                   <span style={{ '--i': i } as React.CSSProperties}>{word}</span>
-                </span>{' '}
-              </span>
+                </span>
+              </Fragment>
             ))}
           </h1>
           <p className="sub fade" style={delay('.45s')}>
